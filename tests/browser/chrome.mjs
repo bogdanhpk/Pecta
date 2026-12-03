@@ -23,6 +23,21 @@ try {
  await context.route('https://www.figma.com/**',async r=>r.fulfill({contentType:'text/html; charset=utf-8',headers:{'Content-Security-Policy':"require-trusted-types-for 'script'; font-src 'none'; connect-src 'none'; img-src 'none'"},body:`${await readFile(new URL('./figma.html',import.meta.url),'utf8')}`}));
  const fixture=await context.newPage();await fixture.goto('https://www.figma.com/design/fixture');
  const control=await context.newPage();await control.goto(`chrome-extension://${id}/popup.html`);
+ // Open the actual toolbar popup. An extension page in a tab has a different sizing model.
+ await control.evaluate(()=>chrome.action.openPopup());
+ await control.waitForFunction(()=>{
+   const popup=chrome.extension.getViews({type:'popup'})[0];
+   return popup?.document.body?.dataset.phase==='unavailable'&&popup.document.fonts.status==='loaded';
+ });
+ const launcherSize=await control.evaluate(()=>{
+   const popup=chrome.extension.getViews({type:'popup'})[0];
+   const doc=popup.document;
+   const title=doc.createRange();title.selectNodeContents(doc.querySelector('#status'));
+   const size={width:popup.innerWidth,scrollWidth:doc.documentElement.scrollWidth,titleLines:title.getClientRects().length,retryVisible:!doc.querySelector('#retry').hidden};
+   popup.close();
+   return size;
+ });
+ assert.deepEqual(launcherSize,{width:400,scrollWidth:400,titleLines:1,retryVisible:true});
  const tabId=await control.evaluate(async()=>(await chrome.tabs.query({url:'https://www.figma.com/*'}))[0].id);
  const iconTitle=target=>control.evaluate(async tabId=>chrome.action.getTitle({tabId}),target);
  async function waitIcon(target,ready){for(let i=0;i<60;i++){const title=await iconTitle(target);if(ready?title==='Pecta Mode — available in this file':title==='Pecta Mode — open an accessible Figma file')return;await fixture.waitForTimeout(100);}throw Error('Icon availability did not update');}
