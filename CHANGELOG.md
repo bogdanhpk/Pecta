@@ -1,5 +1,9 @@
 # История изменений
 
+## 0.3.22
+
+- Fixed the toolbar popup width so the message and Retry button stay readable when no Figma design is open.
+
 ## 0.3.21
 
 - Added the Pecta logo to the browser’s extensions list, the toolbar, and the inspector. The toolbar icon is blue when Pecta can inspect the open file and gray otherwise.
