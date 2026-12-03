@@ -1,7 +1,8 @@
 # История изменений
 
-## Unreleased
+## 0.3.21
 
+- Added the Pecta logo to the browser’s extensions list, the toolbar, and the inspector. The toolbar icon is blue when Pecta can inspect the open file and gray otherwise.
 - Centered color and number variable symbols inside their frames with SVG icons, including a Figma-style hash mark.
 - Added an illustrated connection flow with Figma and Pecta logos, a joining cable, animated data transfer, and reduced motion support. The illustration follows actual launcher states and stops on errors.
 
