@@ -3,6 +3,7 @@
 * { box-sizing:border-box; }
 body { margin:0; width:400px; background:var(--panel); color:var(--ink); }
 header { display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--line); padding:16px; }
+header svg { width:16px; height:16px; flex:none; color:var(--accent); }
 header span { color:var(--muted); font-size:12px; line-height:16px; }
 #version { margin-left:auto; white-space:nowrap; }
 main { display:grid; gap:16px; padding:16px; }
