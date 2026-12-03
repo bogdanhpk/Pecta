@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
-const defaultIcon=Object.fromEntries([16,32,48,128].map(size=>[size,`assets/action/unavailable-${size}.png`]));
+const iconPaths=state=>Object.fromEntries([16,32,48,128].map(size=>[size,`assets/action/${state}-${size}.png`]));
 const manifest = {
   manifest_version: 3,
   name: 'Pecta Mode',
@@ -12,8 +12,8 @@ const manifest = {
   description: 'Inspect layer properties, CSS, tokens, and components directly in Figma.',
   permissions: ['activeTab', 'scripting', 'storage', 'clipboardWrite'],
   host_permissions: ['https://www.figma.com/*','https://figma.com/*','https://api.github.com/*'],
-  icons:defaultIcon,
-  action: { default_title: 'Pecta Mode — open an accessible Figma file', default_popup: 'launcher.html',default_icon:defaultIcon },
+  icons:iconPaths('ready'),
+  action: { default_title: 'Pecta Mode — open an accessible Figma file', default_popup: 'launcher.html',default_icon:iconPaths('unavailable') },
   content_scripts:[{matches:['https://www.figma.com/*','https://figma.com/*'],js:['availability.js'],run_at:'document_idle',all_frames:false}],
   options_ui: { page:'popup.html', open_in_tab:true },
   web_accessible_resources: [{resources:['popup.html','updates.html','about.html'],matches:['https://www.figma.com/*','https://figma.com/*']}]
