@@ -47,7 +47,12 @@ function svgMarkup(node,overrides={}){
 }
 const launcher=(await readFile(path.join(root,'src/launcher.html'),'utf8'))
   .replace('<!-- @pecta:launcher-figma -->',svgMarkup(iconData['figma-logo'],{x:20,y:36,width:16,height:24,class:'connection-logo connection-logo-figma'}))
-  .replace('<!-- @pecta:launcher-pecta -->',svgMarkup(iconData['stack-simple'],{x:186,y:38,width:20,height:20,class:'connection-logo connection-logo-pecta'}));
+  .replace('<!-- @pecta:launcher-pecta -->',svgMarkup(iconData['pecta-mark'],{x:186,y:38,width:20,height:20,class:'connection-logo connection-logo-pecta'}));
+const brandMark=svgMarkup(iconData['pecta-mark'],{'aria-hidden':'true'});
+const brandedPages=await Promise.all(['popup.html','about.html','updates.html'].map(async file=>{
+  const html=await readFile(path.join(root,'src',file),'utf8');
+  return [file,html.replace('<!-- @pecta:brand-mark -->',brandMark)];
+}));
 const interFont = (await readFile(path.join(root,'src/assets/fonts/InterVariable.woff2'))).toString('base64');
 const bundle = `(() => {\n${units}\n${helpers}\n${highlighter}\n${typographyData}\n${layerData}\n${typographyUI}\n${layerUI}\n${componentUI}\n${resourcesUI}\n${updateNoticeUI}\n${ui}\nvoid mountInspector(globalThis.__PECTA_MODE_LAUNCH__,${JSON.stringify(styles)},${icons},${JSON.stringify(interFont)}).catch(error=>console.error('Pecta panel:',error));\n})();\n`;
 
@@ -61,6 +66,7 @@ for (const browser of ['chrome', 'firefox']) {
   await writeFile(path.join(destination,'background.js'),`${updateService}\n${background}`);
   await writeFile(path.join(destination,'mode-entry.js'),bridge);
   await writeFile(path.join(destination,'launcher.html'),launcher);
+  for (const [file,html] of brandedPages) await writeFile(path.join(destination,file),html);
   await writeFile(path.join(destination,'inspector-ui.bundle.js'),bundle);
   const targetManifest = browser === 'chrome'
     ? { ...manifest, minimum_chrome_version: '111',background:{service_worker:'background.js'} }

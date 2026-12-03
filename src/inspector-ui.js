@@ -82,7 +82,7 @@ export async function mountInspector(config, styles, icons, interFont) {
   function section(title) { const node=el('section','section');const heading=el('h2','section-title',title);node.append(heading);return {node,heading}; }
   const panel=el('aside','panel');panel.setAttribute('aria-label','Pecta Mode — layer properties');
   const resize=el('div','resize');resize.tabIndex=0;resize.setAttribute('role','separator');resize.setAttribute('aria-orientation','vertical');resize.setAttribute('aria-label','Pecta panel width');resize.setAttribute('aria-valuemin','240');resize.setAttribute('aria-valuemax','450');
-  const header=el('header','header');const mark=el('span','brand-mark');mark.append(icon('stack-simple'));
+  const header=el('header','header');const mark=el('span','brand-mark');mark.append(icon('pecta-mark'));
   const menu=el('details');const menuSummary=el('summary','icon-button');menuSummary.title='Settings';menuSummary.setAttribute('aria-label','Settings');menuSummary.append(icon('dots-three'));
   const menuItems=el('div','menu');
   const about=el('a','menu-about-link');about.href=api.runtime.getURL('about.html');about.target='_blank';about.rel='noopener noreferrer';about.setAttribute('aria-label','About Pecta');
@@ -108,7 +108,7 @@ export async function mountInspector(config, styles, icons, interFont) {
   );
   const figmaMark=icon('figma-logo');figmaMark.classList.add('connection-logo-figma');figmaMark.dataset.brand='figma';
   for(const [key,value] of Object.entries({x:'16',y:'26',width:'16',height:'24'}))figmaMark.setAttribute(key,value);
-  const pectaMark=icon('stack-simple');pectaMark.classList.add('connection-logo-pecta');pectaMark.dataset.brand='pecta';
+  const pectaMark=icon('pecta-mark');pectaMark.classList.add('connection-logo-pecta');pectaMark.dataset.brand='pecta';
   for(const [key,value] of Object.entries({x:'126',y:'28',width:'20',height:'20'}))pectaMark.setAttribute(key,value);
   connectionDrawing.append(figmaMark,pectaMark);connectionIcon.append(connectionDrawing);emptyIcon.append(selectionIcon,connectionIcon);
   const emptyTitle=el('p','empty-title','Select a layer');const emptyHint=el('p','hint','Layer properties, CSS, and tokens will appear here.');const reconnect=el('button','retry','Retry');reconnect.hidden=true;reconnect.onclick=()=>send('refresh');empty.append(emptyIcon,emptyTitle,emptyHint,reconnect);
